@@ -1,8 +1,8 @@
 package edu.wisc.my.messages.model;
 
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 public class ValidDateTest {
@@ -14,7 +14,7 @@ public class ValidDateTest {
     message.setFilter(filter);
     String futureDate = "2100-12-31";
     filter.setGoLiveDate(futureDate);
-    assertFalse("Future go-live date without time specified should invalidate message.",
+    assertFalse(
       message.isValidToday());
   }
 /*
@@ -25,7 +25,7 @@ public class ValidDateTest {
     MessageFilter filter = new MessageFilter();
     message.setFilter(filter);
     filter.setGoLiveDate(pastDate);
-    assertTrue("Messages with past go-live date-times with time specified should be valid.",
+    assertTrue(
       filter.isValidToday());
   }
 
@@ -34,7 +34,7 @@ public class ValidDateTest {
     Message message = new Message();
     String pastDate = "2000-04-12";
     message.setGoLiveDate(pastDate);
-    assertTrue("Past go-live date omitting time should not invalidate message.",
+    assertTrue(
       message.isValidToday());
   }
 
@@ -43,7 +43,7 @@ public class ValidDateTest {
     Message message = new Message();
     String nonsenseDate = "Not a date";
     message.setGoLiveDate(nonsenseDate);
-    assertFalse("Unparseable date strings should invalidate a message (fail closed).",
+    assertFalse(
       message.isValidToday());
   }
 
@@ -52,7 +52,7 @@ public class ValidDateTest {
     Message message = new Message();
     message.setExpireDate(null);
     message.setGoLiveDate(null);
-    assertTrue("Null go live or expire dates should not invalidate message.",
+    assertTrue(
       message.isValidToday());
   }
 
@@ -61,7 +61,7 @@ public class ValidDateTest {
     Message message = new Message();
     message.setExpireDate("");
     message.setGoLiveDate("");
-    assertTrue("Empty date strings shouldn't invalidate a message",
+    assertTrue(
       message.isValidToday());
   }
 
@@ -95,7 +95,7 @@ public class ValidDateTest {
     // this works because LocalDateTime toString() --> ISO date-time format.
     message.setExpireDate(twoSecondsLaterThanNow.toString());
     message.setGoLiveDate("1900-01-01T03:00");
-    assertTrue("Message considered expired prematurely.",
+    assertTrue(
       message.isValidToday());
   }
 
@@ -124,7 +124,7 @@ public class ValidDateTest {
 
     Message message = new Message();
     message.setGoLiveDate(twoSecondsLaterThanNow.toString());
-    assertFalse("Message considered gone live prematurely.",
+    assertFalse(
       message.isValidToday());
 
   }

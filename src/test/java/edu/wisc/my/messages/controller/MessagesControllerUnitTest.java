@@ -1,8 +1,9 @@
 package edu.wisc.my.messages.controller;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertSame;
-import static org.mockito.Matchers.eq;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.anyString;
 import static org.mockito.Mockito.mock;
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import jakarta.servlet.http.HttpServletRequest;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
 public class MessagesControllerUnitTest {
@@ -72,6 +73,7 @@ public class MessagesControllerUnitTest {
     List<Message> messages = new ArrayList<>();
 
     when(mockService.filteredMessages(any())).thenReturn(messages);
+    when(mockRequest.getHeader("isMemberOf")).thenReturn("someHeader");
     Set<String> groups = new HashSet<>();
     groups.add("someGroup");
     groups.add("someOtherGroup");
@@ -122,9 +124,9 @@ public class MessagesControllerUnitTest {
     assertEquals(matchingMessage, result);
   }
 
-  @Test(expected = MessageNotFoundException.class)
+  @Test
   public void throwsNotFoundExceptionWhenNoMessageByIdAdmin()
-    throws ForbiddenMessageException, MessageNotFoundException {
+    throws ForbiddenMessageException {
     MessagesService mockService = mock(MessagesService.class);
 
     MessagesController controller = new MessagesController();
@@ -132,7 +134,9 @@ public class MessagesControllerUnitTest {
 
     when(mockService.messageByIdForUser(eq("some-id"), any())).thenReturn(null);
 
-    Message resultMessage = controller.adminMessageById("some-id");
+    assertThrows(MessageNotFoundException.class, () -> {
+      controller.adminMessageById("some-id");
+    });
   }
 
   @Test
@@ -157,9 +161,9 @@ public class MessagesControllerUnitTest {
     assertEquals(matchingMessage, resultMessage);
   }
 
-  @Test(expected = MessageNotFoundException.class)
+  @Test
   public void throwsNotFoundExceptionWhenNoMessageById()
-    throws ForbiddenMessageException, MessageNotFoundException {
+    throws ForbiddenMessageException {
     MessagesService mockService = mock(MessagesService.class);
     IsMemberOfHeaderParser mockParser = mock(IsMemberOfHeaderParser.class);
 
@@ -171,7 +175,9 @@ public class MessagesControllerUnitTest {
 
     HttpServletRequest mockRequest = mock(HttpServletRequest.class);
 
-    Message resultMessage = controller.messageById("some-id", mockRequest);
+    assertThrows(MessageNotFoundException.class, () -> {
+      controller.messageById("some-id", mockRequest);
+    });
   }
 
 }

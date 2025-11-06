@@ -1,10 +1,11 @@
 package edu.wisc.my.messages.data;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.core.env.Environment;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
@@ -15,7 +16,7 @@ public class MessagesFromTextFileTest {
    * Test that an exception encountered in preparing to read the text file results in a throw from
    * the reader.
    */
-  @Test(expected = RuntimeException.class)
+  @Test
   public void exceptionPropagates() {
     MessagesFromTextFile messageReader = new MessagesFromTextFile();
 
@@ -26,14 +27,16 @@ public class MessagesFromTextFileTest {
     ResourceLoader loader = mock(ResourceLoader.class);
     messageReader.setResourceLoader(loader);
 
-    messageReader.allMessages();
+    assertThrows(RuntimeException.class, () -> {
+      messageReader.allMessages();
+    });
   }
 
   /**
    * Test that an IOException encountered in reading the text file results in a throw from the
    * reader.
    */
-  @Test(expected = RuntimeException.class)
+  @Test
   public void ioExceptionPropagates() throws IOException {
     MessagesFromTextFile messageReader = new MessagesFromTextFile();
 
@@ -48,7 +51,9 @@ public class MessagesFromTextFileTest {
     when(loader.getResource("some-particular-message-file.json")).thenReturn(resource);
     messageReader.setResourceLoader(loader);
 
-    messageReader.allMessages();
+    assertThrows(RuntimeException.class, () -> {
+      messageReader.allMessages();
+    });
   }
 
 }

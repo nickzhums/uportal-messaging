@@ -43,7 +43,7 @@ public class MessagesControllerIT {
   public void nonexistentPathYields404() throws Exception {
     ResponseEntity<String> response =
       template.getForEntity(base.toString() + "someGoofyPath", String.class);
-    assertEquals(404, response.getStatusCodeValue(),
+    assertEquals(404, response.getStatusCode().value(),
       "Missing path should yield 404 not found response.");
   }
 }
